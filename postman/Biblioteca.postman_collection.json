@@ -771,7 +771,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + pm.collectionVariables.get('lectorToken') + 'x' });"
+                  "const partes = pm.collectionVariables.get('lectorToken').split('.');",
+                  "const mitad = Math.floor(partes[2].length / 2);",
+                  "const letra = partes[2][mitad] === 'A' ? 'B' : 'A';",
+                  "partes[2] = partes[2].slice(0, mitad) + letra + partes[2].slice(mitad + 1);",
+                  "pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + partes.join('.') });"
                 ]
               }
             },
