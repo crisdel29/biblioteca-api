@@ -1,0 +1,83 @@
+digraph ER {
+  graph [rankdir=LR, splines=ortho, nodesep=0.6, ranksep=0.9, bgcolor="white", pad=0.4, fontname="Helvetica"];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444", arrowhead=none];
+
+  rol [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#6d28d9">
+    <tr><td colspan="3" bgcolor="#6d28d9"><font color="white"><b>rol</b>  (Rol)</font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">BIGINT</td></tr>
+    <tr><td>UK</td><td align="left">nombre (ADMIN | USUARIO)</td><td align="left">VARCHAR(20)</td></tr>
+    <tr><td></td><td align="left">descripcion</td><td align="left">VARCHAR(100)</td></tr>
+  </table>>];
+
+  usuario_rol [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#b45309">
+    <tr><td colspan="3" bgcolor="#b45309"><font color="white"><b>usuario_rol</b>  (tabla intermedia N:M)</font></td></tr>
+    <tr><td><b>PK</b>, FK</td><td align="left">usuario_id</td><td align="left">BIGINT</td></tr>
+    <tr><td><b>PK</b>, FK</td><td align="left">rol_id</td><td align="left">BIGINT</td></tr>
+  </table>>];
+
+  usuario [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#1d4ed8">
+    <tr><td colspan="3" bgcolor="#1d4ed8"><font color="white"><b>usuario</b>  (Usuario)</font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">BIGINT</td></tr>
+    <tr><td>UK</td><td align="left">username</td><td align="left">VARCHAR(30)</td></tr>
+    <tr><td></td><td align="left">password (BCrypt)</td><td align="left">VARCHAR(100)</td></tr>
+    <tr><td></td><td align="left">nombres</td><td align="left">VARCHAR(60)</td></tr>
+    <tr><td></td><td align="left">apellidos</td><td align="left">VARCHAR(60)</td></tr>
+    <tr><td>UK</td><td align="left">correo</td><td align="left">VARCHAR(100)</td></tr>
+    <tr><td>UK</td><td align="left">codigo_universitario</td><td align="left">VARCHAR(12)</td></tr>
+    <tr><td></td><td align="left">activo</td><td align="left">BOOLEAN</td></tr>
+    <tr><td></td><td align="left">fecha_creacion</td><td align="left">TIMESTAMP</td></tr>
+  </table>>];
+
+  prestamo [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#0f766e">
+    <tr><td colspan="3" bgcolor="#0f766e"><font color="white"><b>prestamo</b>  (Prestamo)</font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">BIGINT</td></tr>
+    <tr><td>FK</td><td align="left">usuario_id (lector)</td><td align="left">BIGINT</td></tr>
+    <tr><td>FK</td><td align="left">libro_id</td><td align="left">BIGINT</td></tr>
+    <tr><td>FK</td><td align="left">registrado_por_id (ADMIN)</td><td align="left">BIGINT</td></tr>
+    <tr><td></td><td align="left">fecha_prestamo</td><td align="left">DATE</td></tr>
+    <tr><td></td><td align="left">fecha_vencimiento</td><td align="left">DATE</td></tr>
+    <tr><td></td><td align="left">fecha_devolucion</td><td align="left">DATE</td></tr>
+    <tr><td></td><td align="left">estado (ACTIVO | DEVUELTO)</td><td align="left">VARCHAR(10)</td></tr>
+    <tr><td></td><td align="left">dias_retraso</td><td align="left">INTEGER</td></tr>
+    <tr><td></td><td align="left">multa</td><td align="left">NUMERIC(8,2)</td></tr>
+    <tr><td></td><td align="left">observacion</td><td align="left">VARCHAR(200)</td></tr>
+    <tr><td></td><td align="left">fecha_registro</td><td align="left">TIMESTAMP</td></tr>
+  </table>>];
+
+  libro [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#be123c">
+    <tr><td colspan="3" bgcolor="#be123c"><font color="white"><b>libro</b>  (Libro)</font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">BIGINT</td></tr>
+    <tr><td>UK</td><td align="left">isbn</td><td align="left">VARCHAR(13)</td></tr>
+    <tr><td></td><td align="left">titulo</td><td align="left">VARCHAR(150)</td></tr>
+    <tr><td></td><td align="left">autor</td><td align="left">VARCHAR(100)</td></tr>
+    <tr><td></td><td align="left">editorial</td><td align="left">VARCHAR(80)</td></tr>
+    <tr><td></td><td align="left">anio_publicacion</td><td align="left">INTEGER</td></tr>
+    <tr><td>FK</td><td align="left">categoria_id</td><td align="left">BIGINT</td></tr>
+    <tr><td></td><td align="left">ejemplares_totales</td><td align="left">INTEGER</td></tr>
+    <tr><td></td><td align="left">ejemplares_disponibles</td><td align="left">INTEGER</td></tr>
+    <tr><td></td><td align="left">activo</td><td align="left">BOOLEAN</td></tr>
+    <tr><td></td><td align="left">version (@Version)</td><td align="left">BIGINT</td></tr>
+  </table>>];
+
+  categoria [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#475569">
+    <tr><td colspan="3" bgcolor="#475569"><font color="white"><b>categoria</b>  (Categoria)</font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">BIGINT</td></tr>
+    <tr><td>UK</td><td align="left">nombre</td><td align="left">VARCHAR(50)</td></tr>
+  </table>>];
+
+  { rank=same; rol; usuario_rol; }
+  { rank=same; libro; categoria; }
+  rol -> usuario_rol         [taillabel="1", headlabel="N"];
+  usuario_rol -> usuario     [taillabel="N", headlabel="1"];
+  usuario -> prestamo        [taillabel="1", headlabel="N", xlabel="pide"];
+  usuario -> prestamo        [taillabel="1", headlabel="N", xlabel="registra", style=dashed];
+  prestamo -> libro          [taillabel="N", headlabel="1", xlabel="de"];
+  libro -> categoria         [taillabel="N", headlabel="1", xlabel="pertenece a", constraint=false];
+}
